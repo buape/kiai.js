@@ -61,6 +61,7 @@ export type GuildSettings = {
 	weeklyLeaderboardsEnabled: boolean
 	monthlyLeaderboardsEnabled: boolean
 	weekStartsOnMonday: boolean
+	verificationGgVerifiedOnly: boolean
 	proxyTupperboxChannel: string | null
 	pluralKitEnabled: boolean
 	pluralBuddyEnabled: boolean
