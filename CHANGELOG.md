@@ -1,5 +1,15 @@
 # kiai.js
 
+## 4.1.0
+
+### Minor Changes
+
+- f7fca93: Add support for reward paths
+
+### Patch Changes
+
+- 71c5e74: Add the verified-only guild setting.
+
 ## 4.0.1
 
 ### Patch Changes
