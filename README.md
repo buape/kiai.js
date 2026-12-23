@@ -109,6 +109,35 @@ await kiai.rewards.assignMemberPath("guild_id", "user_id", {
 
 Assignment returns `synced` as well as the member and path IDs. Omit `expectedRewardPathId` to skip the concurrency check; `null` expects no current path. Role reward create/update inputs also accept `rewardPathId`: `null` means Everyone, while omission on update preserves the current assignment. Other reward types do not accept it. Path operations require the guild's rewards-path experiment and appropriate API permissions; server errors propagate normally. An archived path cannot be newly assigned.
 
+### Verifying API App Webhooks
+
+If your API application receives Kiai webhooks, verify and parse deliveries with the dedicated `kiai.js/webhooks` entrypoint:
+
+```typescript
+import { verifyKiaiWebhook } from "kiai.js/webhooks"
+
+const result = await verifyKiaiWebhook(
+	body, // raw request body
+	headers.get("x-kiai-timestamp"),
+	headers.get("x-kiai-signature"),
+	publicKey // PEM-encoded Ed25519 public key from the Kiai dashboard
+)
+
+if (result.valid) {
+	switch (result.payload.event) {
+		case "level_up":
+			console.log("level", result.payload.data.newLevel)
+			break
+		// "level_down" | "prestige_up" | "xp_streak" | "xp_drop_claimed" | "app_authorized" | "app_revoked" | "ping"
+		default:
+			break
+	}
+} else {
+	// "INVALID_TIMESTAMP" | "INVALID_SIGNATURE" | "INVALID_PAYLOAD"
+	console.error(result.reason)
+}
+```
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

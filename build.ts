@@ -2,7 +2,7 @@ import { type BuildConfig, build } from "bun"
 import dts from "bun-plugin-dts"
 
 const defaultBuildConfig: BuildConfig = {
-	entrypoints: ["./src/index.ts"],
+	entrypoints: ["./src/index.ts", "./src/webhooks.ts"],
 	outdir: "./dist"
 }
 
