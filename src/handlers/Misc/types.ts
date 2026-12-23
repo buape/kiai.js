@@ -55,6 +55,12 @@ export type GuildExport = {
 	multipliers: unknown[]
 }
 
+export type InstanceStatus = {
+	name: string
+	id: string
+	ownerid: string
+}
+
 export type PremiumStatus = { premium: boolean }
 export type BlacklistStatus = { blacklisted: boolean }
 

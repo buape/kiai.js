@@ -6,6 +6,7 @@ import type {
 	BlacklistStatus,
 	FeaturePreview,
 	GuildExportResponse,
+	InstanceStatus,
 	MeResponse,
 	PremiumStatus,
 	VirtualMessage,
@@ -64,5 +65,14 @@ export class Misc extends BaseHandler {
 			{},
 			{ channelId, amount }
 		)
+	}
+
+	/**
+	 * Get the whitelabel instance serving a guild, or the main Kiai instance.
+	 *
+	 * Private route, available by request. Requires at least one permission in the guild.
+	 */
+	async getInstance(guildId: string) {
+		return this._handler.request<InstanceStatus>(`/${encodeURIComponent(guildId)}/instance`)
 	}
 }
