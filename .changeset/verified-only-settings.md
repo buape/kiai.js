@@ -2,4 +2,4 @@
 "kiai.js": patch
 ---
 
-Add the verified-only guild setting.
+fix: Add the verified-only guild setting.
