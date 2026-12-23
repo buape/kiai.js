@@ -1,5 +1,17 @@
 # kiai.js
 
+## 4.1.0
+
+### Minor Changes
+
+- 8988f4d: feat: Add API application webhook payload types and a `verifyKiaiWebhook` signature verification helper
+- f48b601: feat: Add the `getInstance` handler for the private `GET /{guildId}/instance` route.
+- f7fca93: feat: Add support for reward paths
+
+### Patch Changes
+
+- 71c5e74: fix: Add the verified-only guild setting.
+
 ## 4.0.1
 
 ### Patch Changes
