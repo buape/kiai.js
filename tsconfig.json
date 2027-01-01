@@ -10,6 +10,7 @@
 		"verbatimModuleSyntax": true,
 		"strict": true,
 		"module": "preserve",
+		"types": ["bun", "node"],
 		"noEmit": true
 	}
 }
